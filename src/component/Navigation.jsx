@@ -14,7 +14,7 @@ function Navigation() {
   ]
 
   return (
-    <nav className="w-full bg-[#1d2520] md:fixed top-0 left-0 shadow-md z-50 text-white">
+    <nav className="w-full bg-[#1d2520] relative md:fixed top-0 left-0 shadow-md z-50 text-white">
 
       <div className="mx-auto px-6 md:px-8 py-4 flex items-center justify-between">
 
