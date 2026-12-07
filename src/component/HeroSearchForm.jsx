@@ -4,14 +4,14 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 
 const HeroSearchForm = ({
   className = "",
-  currentTab = "The Farm Retreat",
+  currentTab = "Diamond Jewellery",
 }) => {
-  const tabs = ["The Farm Retreat", "Chetinadu Farms", "Safari Farms"];
+  const tabs = ["Diamond Jewellery", "Gold Jewellery", "Bridal Jewellery"];
   const [tabActive, setTabActive] = useState(currentTab);
 const [open, setOpen] = useState(false);
   return (
     <div className={`w-full max-w-6xl py-2 md:py-3 px-1 ${className}`}>
-      <h2 className="text-white text-center mb-4 font-bold text-xl lg:text-2xl">Select Your Stay with Sel</h2>
+      <h2 className="text-white text-center mb-4 font-bold text-xl lg:text-2xl">Explore Jewellery by SEL</h2>
       {/* TABS */}
       <div className="md:hidden mb-4 relative">
         <div
@@ -75,9 +75,9 @@ const [open, setOpen] = useState(false);
 
       {/* FORM CONTENT */}
       <div className="mt-0">
-        {tabActive === "The Farm Retreat" && <StaySearchForm />}
-        {tabActive === "Chetinadu Farms" && <StaySearchForm />}
-        {tabActive === "Safari Farms" && <StaySearchForm />}
+        {tabActive === "Diamond Jewellery" && <StaySearchForm />}
+        {tabActive === "Gold Jewellery" && <StaySearchForm />}
+        {tabActive === "Bridal Jewellery" && <StaySearchForm />}
       </div>
     </div>
   );

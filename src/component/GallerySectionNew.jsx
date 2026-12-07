@@ -2,31 +2,32 @@ import React, { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Navigate, useNavigate } from "react-router-dom";
-
+import heroImage1 from "../assets/h1.webp";
+import heroImage2 from "../assets/h2.webp";
 gsap.registerPlugin(ScrollTrigger);
 const galleryData = {
-  background: "#758dc2", // Soft sand/linen color for a natural resort feel
+  background: "#758dc2",
   mainZoomImage:
-    "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1200&q=80",
+    heroImage1,
   gridImages: {
     top: [
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80", // Infinity Pool
-      "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80", // Luxury Suite
+      heroImage2,
+      heroImage1,
     ],
     middle: [
-      "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80", // Spa/Massage
-      "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=800&q=80", // Beach Sunset
+      heroImage1,
+      heroImage2,
     ],
     bottom:
-      "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1920&q=80", // Coastal View
+      heroImage1,
   },
   textContent: {
-    title: "Escape to Unrivaled Serenity",
+    title: "Reserve Your Seat at WorkForge",
     description:
-      "Discover a sanctuary where the ocean meets the sky. Immerse yourself in private villas, world-class spas, and curated experiences designed to rejuvenate your soul.",
-    cta: "Explore Gallery ↗",
+      "Limited dedicated seats available for freelancers, entrepreneurs, founders, and growing teams.",
+    cta: "Reserve Your Seat  ↗",
     video:
-      "https://cdn.prod.website-files.com/6667d7bcc80d3c3ef173af9f%2F67bdaf1a42755b16fbdd0b47_7578544-uhd_3840_2160_30fps-transcode.mp4",
+      "https://www.workforge.in/gallery/video/workforge-overview.webm",
   },
 };
 const GallerySectionNew = () => {
@@ -87,7 +88,7 @@ const GallerySectionNew = () => {
             Experience
           </h2>
           <h3 className="text-white text-4xl md:text-6xl">
-            Our Resort Gallery
+            Our Jewellery Gallery
           </h3>
         </div>
 

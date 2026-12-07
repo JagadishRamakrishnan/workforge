@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade } from "swiper/modules";
 import { Home, Utensils, Sparkles } from "lucide-react";
-
+import aboutImage from "../assets/about-space.webp";
 import "swiper/css";
 import "swiper/css/effect-fade";
 
@@ -15,45 +15,23 @@ const iconMap = {
 
 /* ---------------- DATA ---------------- */
 const data = {
-  sectionLabel: "Our Restaurants at the Resort",
+  sectionLabel: "Build your brand, the smart way",
   title: [
-    "Exceptional Dining",
-    "Crafted by Master Chefs",
-    "For Unforgettable Evenings.",
+    "Build Your Business Presence Without the Overhead",
   ],
   rightDescription:
-    "From sunrise breakfasts to candle-lit dinners, our restaurants blend exquisite flavors, refined ambience, and warm hospitality for a truly memorable dining experience.",
-  cta: "Book Resort Now",
+    "WorkForge offers reliable virtual office space in Coimbatore, helping businesses register, operate, and grow with ease.",
+  cta: "Explore",
   slides: [
     {
-      title: "Signature Dining Spaces",
+      title: "Signature Collections",
       description:
-        "Thoughtfully designed restaurant interiors that balance elegance and comfort, creating the perfect setting for every occasion.",
+        "Thoughtfully designed pieces that balance elegance, character, and enduring beauty.",
       icon: "Home",
       leftImage:
-        "https://images.unsplash.com/photo-1552566626-52f8b828add9",
+        aboutImage,
       rightImage:
-        "https://images.unsplash.com/photo-1559339352-11d035aa65de",
-    },
-    {
-      title: "Chef-Curated Cuisine",
-      description:
-        "Indulge in carefully crafted menus featuring seasonal ingredients, bold flavors, and artful presentation by our expert chefs.",
-      icon: "Utensils",
-      leftImage:
-        "https://images.unsplash.com/photo-1541544741938-0af808871cc0",
-      rightImage:
-        "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c",
-    },
-    {
-      title: "Atmosphere & Ambience",
-      description:
-        "Enjoy dining in beautifully lit spaces with serene views, soft music, and an inviting ambience that elevates every meal.",
-      icon: "Sparkles",
-      leftImage:
-        "https://images.unsplash.com/photo-1555396273-367ea4eb4db5",
-      rightImage:
-        "https://images.unsplash.com/photo-1559339352-11d035aa65de",
+        aboutImage
     },
   ],
 };

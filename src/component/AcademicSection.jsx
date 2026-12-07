@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-
+import aboutImage from "../assets/about-space.webp";
 export default function AcademicSection() {
   const [activeCard, setActiveCard] = useState(0); // first card active by default
 
@@ -7,21 +7,21 @@ export default function AcademicSection() {
     {
       title: "Our Vission",
       desc:
-        "To be a serene sanctuary where nature, comfort, and soulful experiences come together—offering every guest a peaceful escape and unforgettable moments at Sel Resort.",
+        "To become India's most trusted partner for transforming commercial buildings into thriving, fully managed coworking ecosystems—where property owners enjoy stable, risk-free returns and businesses find inspiring spaces to grow.",
       icon:
         "https://cdn-icons-png.freepik.com/256/10632/10632284.png",
     },
     {
       title: "Our Story",
       desc:
-        "Sel Resort was born from a vision to create a peaceful escape where nature, comfort, and mindful living come together. ",
+        "Our mission is to unlock the full potential of commercial real estate by designing, building, and operating high-quality coworking spaces—partnering with building owners to reduce vacancy risks, ensure consistent occupancy.",
       icon:
         "https://cdn-icons-png.freepik.com/256/1966/1966649.png",
     },
     {
       title: "Our Mission",
       desc:
-        "To provide warm hospitality, thoughtfully designed stays, and immersive nature-inspired experiences that rejuvenate the mind, body, and soul—while preserving the beauty and harmony of our surroundings.",
+        "Our mission is to unlock the full potential of commercial real estate by designing, building, and operating high-quality coworking spaces—partnering with building owners to reduce vacancy risks, ensure consistent occupancy.",
       icon:
         "https://cdn-icons-png.freepik.com/256/4897/4897169.png",
     },
@@ -34,24 +34,26 @@ export default function AcademicSection() {
           {/* Left IMAGE */}
           <div className="lg:col-span-4 h-[100%]">
             <img
-              src="https://cdn.prod.website-files.com/684c437bd1bedfba51264f73/68580aa6a7ec7380abf637da_man-pan-KTSYy-3XVSo-unsplash-p-2000.jpg"
-              alt="Sel Resort"
+              src={aboutImage}
+              alt="SEL Jewellery"
               className="w-full h-full object-cover rounded-2xl"
             />
           </div>
-                    <div className="lg:col-span-4 space-y-22 hidden lg:block">
+          <div className="lg:col-span-4 space-y-22 hidden lg:block">
             <div className="py-6 flex flex-col justify-evenly  my-auto h-[38vh]">
               <p className="text-sm text-gray-500">
-                Nature • Comfort • Experience
+
+                Fueling the Future of Work
               </p>
 
               <h2 className="text-3xl lg:text-4xl font-semibold text-gray-900">
-                Why Guests Choose Sel Resort
+                Vision and Mission for a Better Workspace Future
               </h2>
 
               <p className="text-gray-600">
-                A peaceful retreat surrounded by nature, designed for comfort,
-                relaxation, and unforgettable moments.
+                Backed by a PAN India digital marketing network, we ensure faster seat occupancy and strong business ecosystem within the workspace.
+
+
               </p>
             </div>
 
@@ -63,7 +65,7 @@ export default function AcademicSection() {
               onLeave={() => setActiveCard(0)}
             />
           </div>
-                    {/* CENTER CARDS */}
+          {/* CENTER CARDS */}
           <div className="lg:col-span-4 lg:grid gap-6 hidden ">
             {cards.slice(1).map((card, index) => (
               <FeatureCard
@@ -80,46 +82,46 @@ export default function AcademicSection() {
           {/* Right CONTENT */}
 
           <div className="flex flex-col-reverse gap-7 w-full lg:hidden">
-                    {/* CENTER CARDS */}
-          <div className="lg:col-span-4 grid gap-6">
-            {cards.slice(1).map((card, index) => (
-              <FeatureCard
-                key={index}
-                {...card}
-                active={activeCard === index + 1}
-                onHover={() => setActiveCard(index + 1)}
-                onLeave={() => setActiveCard(0)}
-              />
-            ))}
-          </div>
-
-
-          {/* Right CONTENT */}
-          <div className="lg:col-span-4 space-y-22">
-            <div className="py-6 flex flex-col justify-evenly  my-auto h-[38vh]">
-              <p className="text-sm text-gray-500">
-                Nature • Comfort • Experience
-              </p>
-
-              <h2 className="text-3xl lg:text-4xl font-semibold text-gray-900">
-                Why Guests Choose Sel Resort
-              </h2>
-
-              <p className="text-gray-600">
-                A peaceful retreat surrounded by nature, designed for comfort,
-                relaxation, and unforgettable moments.
-              </p>
+            {/* CENTER CARDS */}
+            <div className="lg:col-span-4 grid gap-6">
+              {cards.slice(1).map((card, index) => (
+                <FeatureCard
+                  key={index}
+                  {...card}
+                  active={activeCard === index + 1}
+                  onHover={() => setActiveCard(index + 1)}
+                  onLeave={() => setActiveCard(0)}
+                />
+              ))}
             </div>
 
-            {/* CARD 0 */}
-            <FeatureCard
-              {...cards[0]}
-              active={activeCard === 0}
-              onHover={() => setActiveCard(0)}
-              onLeave={() => setActiveCard(0)}
-            />
+
+            {/* Right CONTENT */}
+            <div className="lg:col-span-4 space-y-22">
+              <div className="py-6 flex flex-col justify-evenly  my-auto h-[38vh]">
+                <p className="text-sm text-gray-500">
+                  Nature • Comfort • Experience
+                </p>
+
+                <h2 className="text-3xl lg:text-4xl font-semibold text-gray-900">
+                  Why Customers Choose SEL Jewellery
+                </h2>
+
+                <p className="text-gray-600">
+                  Exceptional materials, expert craftsmanship, and personal service
+                  for jewellery that lasts a lifetime.
+                </p>
+              </div>
+
+              {/* CARD 0 */}
+              <FeatureCard
+                {...cards[0]}
+                active={activeCard === 0}
+                onHover={() => setActiveCard(0)}
+                onLeave={() => setActiveCard(0)}
+              />
+            </div>
           </div>
-</div>
 
 
         </div>

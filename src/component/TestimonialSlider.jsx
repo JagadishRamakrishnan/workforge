@@ -8,35 +8,35 @@ const testimonials = [
     name: "Arjun Nair",
     batch: "Bangalore",
     avatar: "https://randomuser.me/api/portraits/men/45.jpg",
-    text: "Our stay at SEL Resort was truly unforgettable. The serene surroundings, elegant rooms, and warm hospitality made us feel relaxed from the moment we arrived. It was the perfect escape from city life.",
+    text: "My SEL diamond piece is truly exquisite. The craftsmanship, thoughtful guidance, and beautiful presentation made the entire experience unforgettable.",
   },
   {
     id: 2,
     name: "Meenakshi Rao",
     batch: "Chennai",
     avatar: "https://randomuser.me/api/portraits/women/22.jpg",
-    text: "SEL Resort offers a beautiful blend of comfort and nature. From the peaceful ambience to the attentive staff and well-maintained amenities, every detail was thoughtfully taken care of.",
+    text: "SEL offers a beautiful balance of timeless design and modern elegance. Every detail was considered and the personal service was exceptional.",
   },
   {
     id: 3,
     name: "Gobal Venki",
     batch: "Andhra",
     avatar: "https://randomuser.me/api/portraits/men/44.jpg",
-    text: "The experience at SEL Resort exceeded all our expectations. The impeccable service, luxurious accommodations, and serene natural setting created memories we'll cherish forever.",
+    text: "The experience at SEL exceeded all expectations. The jewellery was beautifully crafted and the personal consultation made choosing my piece effortless.",
   },
   {
     id: 4,
     name: "Marcus Thorne",
     batch: "London",
     avatar: "https://randomuser.me/api/portraits/men/11.jpg",
-    text: "The architectural brilliance combined with the natural landscape is breathtaking. SEL Resort perfectly balances modern comfort with a deep connection to nature.",
+    text: "The design and detailing of my SEL jewellery are exceptional. It perfectly balances contemporary elegance with timeless craftsmanship.",
   },
   {
     id: 5,
     name: "Sasha Grey",
     batch: "Mumbai",
     avatar: "https://randomuser.me/api/portraits/men/34.jpg",
-    text: "Exceptional service and world-class amenities. Every moment at SEL Resort reflects their commitment to excellence and creating unforgettable experiences for guests.",
+    text: "Exceptional service and world-class craftsmanship. Every piece from SEL reflects its commitment to quality and beautifully meaningful design.",
   },
 ];
 
@@ -82,7 +82,7 @@ export default function TestimonialSlider() {
           data-aos="fade-up"
           data-aos-delay="150"
         >
-          Success stories told by our happy students
+          Stories shared by jewellery lovers
         </h2>
 
         {/* Avatars Carousel */}

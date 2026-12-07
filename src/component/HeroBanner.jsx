@@ -1,113 +1,185 @@
-import React from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Autoplay, EffectFade } from "swiper/modules";
-import "swiper/css/effect-fade";
-import "swiper/css";
-import "swiper/css/navigation";
-import HeroSearchForm from "./HeroSearchForm";
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import heroImage1 from "../assets/h1.webp";
+import heroImage2 from "../assets/h2.webp";
+import { CheckCircle } from "lucide-react";
 
-export default function HeroBanner() {
-  const slides = [
-    "https://pix10.agoda.net/hotelImages/32213458/-1/c2d3121e2b831da904593823f4778548.jpg?ce=0&s=2000x2000",
-    "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/df/4b/6e/caption.jpg?w=1200&h=-1&s=1",
-    "https://pix10.agoda.net/hotelImages/32213458/-1/0d2053fde927f5e04adfe7228b793b5d.jpg?ce=0&s=2000x2000",
-    "/images/hero-bg.webp",
-  ];
+const slides = [
+  {
+    id: 1,
+    title: "WorkForge",
+    description: "WorkForge is a fully managed coworking space designed for startups, digital teams, and growing businesses. With premium infrastructure, high-speed internet, meeting rooms, and business support services, WorkForge provides everything needed to operate and scale efficiently.",
+    imageUrl: heroImage1,
+    searchTitle: "Explore Properties",
+  },
+  {
+    id: 2,
+    title: "WorkForge",
+      description: "To become India's most trusted partner for transforming commercial buildings into thriving, fully managed coworking ecosystems—where property owners enjoy stable, risk-free returns and businesses find inspiring spaces to grow.",
+      imageUrl: heroImage2,
+    searchTitle: "Discover Luxury",
+  },
+];
+
+function HeroBanner() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (slides.length < 2) return;
+
+    const interval = window.setInterval(() => {
+      setActive((current) => (current + 1) % slides.length);
+    }, 10000);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const currentSlide = slides[active];
 
   return (
-    <section className="relative w-full min-h-screen bg-[#f2f2f1] h-screen px-2 py-1.5 overflow-x-clip overflow-y-visible">
-      {/* ---------- SLIDER ONLY FOR IMAGES ---------- */}
-      <Swiper
-        modules={[Navigation, Autoplay, EffectFade]}
-        navigation={{
-          nextEl: ".hero-next-btn",
-          prevEl: ".hero-prev-btn",
-        }}
-        speed={1200}
-        autoplay={{
-          delay: 3500,
-          disableOnInteraction: false,
-        }}
-        loop={true}
-        className="w-full h-full rounded-[15px] overflow-hidden"
-      >
-        {slides.map((img, index) => (
-          <SwiperSlide key={index}>
-            <div className="relative w-full h-full">
-              {/* IMAGE */}
-              <img
-                src={img}
-                className="w-full h-full object-cover slide-image"
-                alt="Hero Banner"
+    <div className="relative flex h-screen w-full flex-col-reverse items-center justify-center overflow-hidden">
+
+      {/* Background Slider */}
+      <AnimatePresence mode="sync">
+        {currentSlide && (
+          <motion.div
+            key={currentSlide.id}
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{
+              backgroundImage: `url('${currentSlide.imageUrl}')`,
+            }}
+            initial={{ opacity: 0, scale: 1.08 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{
+              opacity: { duration: 1 },
+              scale: { duration: 6, ease: "linear" },
+            }}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Background Overlay */}
+      <div className="absolute inset-0 z-[1] bg-black/30" />
+
+      {/* Right Side Content */}
+      <div className="md:absolute inset-y-0 right-0 z-20 flex md:w-[40%] lg:w-1/3 items-end justify-center bg-black/50 md:p-6 p-5 w-[90%] rounded-2xl md:rounded-none backdrop-blur-xs">
+
+        <div className="w-full max-w-sm text-white">
+
+          {/* Carousel Progress */}
+          <div className="mt-10 w-full max-w-md">
+
+            <div className="h-[2px] w-full overflow-hidden bg-white/30">
+              <motion.div
+                key={active}
+                className="h-full w-full origin-left bg-[#fff4ad]"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{
+                  duration: 10,
+                  ease: "linear",
+                }}
               />
-
-              {/* DARK OVERLAY */}
-              <div className="absolute inset-0 bg-black/20 rounded-[20px] z-10 pointer-events-none"></div>
             </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
 
-      {/* ---------- FIXED OVERLAY CONTENT (NOT SLIDING) ---------- */}
-      <div className="absolute inset-0 z-10 pointer-events-none ">
-        <div className="h-full flex flex-col justify-self-start mt-30 sm:mt-0 sm:justify-center px-12 md:px-20 lg:px-28 text-white max-w-screen">
-          <h1 className=" opacity-0 text-6xl md:text-7xl font-bold leading-tight drop-shadow-xl">
-            SEL Offers <br /> Quiet and Deep <br /> Stillness
-          </h1>
-          <h1 className="opacity-0 text-6xl md:text-4xl font-bold leading-tight drop-shadow-xl">
-            SEL Offers <br /> Quiet and Deep <br /> Stillness
-          </h1>
+            <div className="mt-4 flex justify-end text-white">
+              <span className="text-sm font-semibold">
+                {String(active + 1).padStart(2, "0")}
+              </span>
+            </div>
+
+          </div>
+
+          {/* Heading */}
+          <h2 className="head-text md:mb-6 mb-3 text-2xl md:text-3xl md:font-semibold">
+            Everything you need to get started — under one roof.
+          </h2>
+
+          {/* List Instead of Form */}
+          <ul className="md:space-y-5 space-y-3">
+
+            <li className="">
+              <CheckCircle size={20} className="inline-block mr-2" />
+              <span className="text-base">
+                GST Registration Assistance
+              </span>
+            </li>
+            <li className="">
+              <CheckCircle size={20} className="inline-block mr-2" />
+              <span className="text-base">
+                PAN Application Assistance
+              </span>
+            </li>
+            <li className="">
+              <CheckCircle size={20} className="inline-block mr-2" />
+              <span className="text-base">
+                Business Address Solution
+              </span>
+            </li>
+            <li className="">
+              <CheckCircle size={20} className="inline-block mr-2" />
+              <span className="text-base">
+                Virtual Office Services
+              </span>
+            </li>
+            <li className="">
+              <CheckCircle size={20} className="inline-block mr-2" />
+              <span className="text-base">
+                MCA Registration Support
+              </span>
+            </li>
+            <li className="">
+              <CheckCircle size={20} className="inline-block mr-2" />
+              <span className="text-base">
+                Documentation Assistance
+              </span>
+            </li>
+
+          </ul>
+
+          {/* Explore Button */}
+          <a
+            href="/properties"
+            className="mt-6 flex w-full cursor-pointer items-center justify-center rounded-full bg-white py-2 text-lg text-black transition hover:bg-white/80"
+          >
+            Book a tour →
+          </a>
+
         </div>
-        {/* ---------- Booking Form ---------- */}
-        <div
-          className="
-    absolute
-    z-200
-    bg-white/30 backdrop-blur-xl
-    md:px-3 px-1
-    rounded-2xl
-    bottom-4
-
-    /* Mobile & Tablet (center) */
-    left-1/2 -translate-x-1/2
-    w-[90%] md:w-[85%]
-
-    /* Desktop (right corner) */
-    lg:left-auto lg:right-6 lg:translate-x-0 lg:w-auto
-
-    pointer-events-auto
-  "
-        >
-          <HeroSearchForm />
-        </div>
-
-        {/* ---------- NAV BUTTONS ---------- */}
-        <button
-          className="hero-prev-btn hero-nav-btn hero-nav-left absolute left-0 top-1/2 -translate-y-1/2 w-14 h-32 flex items-center justify-end pointer-events-auto group"
-          style={{
-            backgroundImage:
-              'url("https://cdn.prod.website-files.com/683d7e98e0d3f4e5915a5def/684fcedd774fca94d66d9706_Left%20Png.svg")',
-          }}
-        >
-          <img
-            src="/icons/chevron-left.svg"
-            className="w-6 h-6 mr-3 transition-transform duration-300 transform group-hover:-translate-x-2"
-          />
-        </button>
-
-        <button
-          className="hero-prev-btn hero-nav-btn hero-nav-right absolute right-0 top-1/2 -translate-y-1/2 w-14 h-32 flex items-center justify-start pointer-events-auto group"
-          style={{
-            backgroundImage:
-              'url("https://cdn.prod.website-files.com/683d7e98e0d3f4e5915a5def/684fcedc25e45d423cca2cd2_Right%20Png.svg")',
-          }}
-        >
-          <img
-            src="/icons/chevron-right.svg"
-            className="w-6 h-6 ml-3 transition-transform duration-300 transform group-hover:translate-x-2"
-          />
-        </button>
       </div>
-    </section>
+
+      {/* Left Side Animated Content */}
+      <div className="relative z-10 flex h-screen w-full flex-col items-start md:justify-end md:pb-28 md:ps-10 p-5">
+
+        <AnimatePresence mode="wait">
+          {currentSlide && (
+            <motion.div
+              key={currentSlide.id}
+              className="w-full md:w-1/2"
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -30 }}
+              transition={{
+                duration: 0.7,
+                ease: "easeInOut",
+              }}
+            >
+              <h1 className="head-text w-full text-3xl font-bold text-[#fff4ad] sm:text-4xl lg:text-6xl xl:text-8xl">
+                {currentSlide.title}
+              </h1>
+
+              <p className="head-text mt-4 w-full text-lg text-[#fff4ad] sm:text-xl">
+                {currentSlide.description}
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+      </div>
+
+    </div>
   );
 }
+
+export default HeroBanner;

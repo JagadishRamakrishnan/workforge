@@ -7,7 +7,7 @@ const ratingData = [
   {
     logo: "/icons/agooda.png",
     rating: "4.6",
-    subText: "Guest Rating",
+    subText: "Customer Rating",
     stars: 4.5,
     delay: 100,
   },
@@ -21,14 +21,14 @@ const ratingData = [
   {
     logo: "/icons/Makemytrip.png",
     rating: "4.4",
-    subText: "Traveler Rating",
+    subText: "Collector Rating",
     stars: 4,
     delay: 300,
   },
   {
     logo: "/icons/TripAdvisor.svg",
     rating: "4.5",
-    subText: "Guest Choice",
+    subText: "Customer Choice",
     stars: 4.5,
     delay: 400,
   },
@@ -77,7 +77,7 @@ const ReviewSection = () => {
             className="text-center text-3xl md:text-6xl font-semibold text-gray-900 mb-14"
             data-aos="fade-up"
           >
-            Trusted by Guests Worldwide
+            Trusted by Jewellery Lovers Worldwide
           </h2>
 
           <div className="grid grid-cols-2 md:grid-cols-5 gap-5 sm:gap-10">

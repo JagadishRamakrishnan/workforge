@@ -6,41 +6,36 @@ import { Link } from "react-router-dom";
 
 const villas = {
   left: {
-    img: "https://pix10.agoda.net/hotelImages/32213458/-1/c2d3121e2b831da904593823f4778548.jpg?ce=0&s=1000x1000",
-    title: "The Farm Retreat",
-    desc: "A paradise for two, where morning light dances on the water and evenings are filled with the sweet silence.",
-    features: ["4 bedrooms", "2 terrace", "sauna", "6 bedrooms", "3 bathrooms"],
+    img: "/images/jewellery-1.jpg",
+    title: "The Diamond Edit",
+    desc: "Exceptional diamonds selected for brilliance, balance, and timeless beauty.",
+    features: ["18K gold", "diamond", "certified", "handcrafted"],
     area: "218",
     areaDesc: "stylish space",
   },
   right: [
     {
-      img: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/df/4b/6e/caption.jpg?w=1200&h=-1&s=1",
-      title: "Villa Kaela",
-      desc: "A paradise for two, where morning light dances on the water and evenings are filled with the sweet silence.",
+      img: "/images/jewellery-2.jpg",
+      title: "The Gold Collection",
+      desc: "Modern gold jewellery designed to move effortlessly from everyday moments to celebrations.",
       area: "218",
       areaDesc: "stylish space",
       features: [
-        "2 bedrooms",
-        "mountain view",
-        "sauna",
-        "1 terrace",
-        "lake view",
-        "4 bedrooms",
+        "18K gold",
+        "handcrafted",
+        "limited edition",
       ],
     },
     {
-      img: "https://cf.bstatic.com/xdata/images/hotel/max1024x768/171882184.jpg?k=1f8bc7a69eec4ef641847dddf2fd516bee49b8e345a0f938eb4b3b86255a53b9&o=",
-      title: "Villa Solaya",
+      img: "/images/jewellery-3.jpg",
+      title: "The Bridal Collection",
       area: "218",
       areaDesc: "stylish space",
-      desc: "A paradise for two, where morning light dances on the water and evenings are filled with the sweet silence.",
+      desc: "Elegant bridal jewellery crafted to make every celebration truly unforgettable.",
       features: [
-        "3 bathrooms",
-        "sauna",
-        "2 terrace",
-        "4 bedrooms",
-        "mountain view",
+        "platinum",
+        "diamond",
+        "bridal",
       ],
     },
   ],
@@ -81,12 +76,11 @@ export default function ResortSection() {
         >
           <div className="max-w-xl">
             <h2 className="text-3xl sm:text-4xl md:text-5xl text-white sm:text-start text-center font-semibold mb-4">
-              Now You can Book Online
+              Discover Jewellery Online
             </h2>
             <p className="text-gray-200 text-base sm:text-lg sm:text-start text-center">
-              The villas were built with low-impact methods, following the
-              land’s natural curves to blend seamlessly into the coastal
-              landscape.
+              Explore thoughtfully crafted jewellery, from modern essentials
+              to statement pieces made for your most memorable occasions.
             </p>
           </div>
 
@@ -103,7 +97,7 @@ export default function ResortSection() {
               className="absolute left-5 w-4 opacity-0 -translate-x-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0"
             />
             <span className="relative z-10 transition-all duration-300 group-hover:translate-x-6">
-              View All Available Villas
+              View All Collections
             </span>
             <img
               src="/icons/chevron-right.svg"

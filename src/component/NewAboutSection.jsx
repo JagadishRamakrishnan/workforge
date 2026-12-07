@@ -1,139 +1,155 @@
+
+
 import React from "react";
+import aboutImage from "../assets/about-space.webp";
 const items = [
     {
-        iconColor: "/icons/icon1-color.svg",
-        iconWhite: "/icons/icon1-white.svg",
+        iconColor: "https://sel-resort-booking.vercel.app/icons/icon1-color.svg",
+        iconWhite: "https://sel-resort-booking.vercel.app/icons/icon1-white.svg",
         label: "14 Spacious Oceanview Villas",
     },
     {
-        iconColor: "/icons/icon2-color.svg",
-        iconWhite: "/icons/icon2-white.svg",
+        iconColor: "https://sel-resort-booking.vercel.app/icons/icon2-color.svg",
+        iconWhite: "https://sel-resort-booking.vercel.app/icons/icon2-white.svg",
         label: "3 Distinct Dining Venues",
     },
     {
-        iconColor: "/icons/icon3-color.svg",
-        iconWhite: "/icons/icon3-white.svg",
+        iconColor: "https://sel-resort-booking.vercel.app/icons/icon3-color.svg",
+        iconWhite: "https://sel-resort-booking.vercel.app/icons/icon3-white.svg",
         label: "Coastal Nature Reserve",
     },
     {
-        iconColor: "/icons/icon4-color.svg",
-        iconWhite: "/icons/icon4-white.svg",
+        iconColor: "https://sel-resort-booking.vercel.app/icons/icon4-color.svg",
+        iconWhite: "https://sel-resort-booking.vercel.app/icons/icon4-white.svg",
         label: "4 Cliffside Infinity Pools",
     },
 ];
+
 export default function NewAboutSection() {
     return (
-        <section className="bg-white py-5 sm:py-13 lg:h-[113vh] h-auto">
+        <section
+            className="bg-white h-auto">
             <div className="mx-auto px-4 sm:px-8">
-                <div className="grid grid-cols-1 lg:grid-cols-[550px_1fr] gap-5 sm:gap-10 items-start">
+                <div className="grid grid-cols-1 xl:grid-cols-[550px_1fr] gap-5 sm:gap-10 items-start">
 
                     {/* LEFT LARGE IMAGE */}
-                    <div className="overflow-hidden rounded-xl">
+                    <div
+                        data-aos="fade-right"
+                        data-aos-delay="50"
+                        className="overflow-hidden rounded-xl h-full">
                         <img
-                            src="https://cdn.prod.website-files.com/684c437bd1bedfba51264f48/685457ec615d8968cc16e21c_pexels-michael-block-1691617-3225531.jpg"
+                            src={aboutImage}    
                             alt="Resort pool"
-                            className="w-full h-full object-cover"
+                            className="w-full xl:h-full lg:h-[50vh] md:h-[50vh] h-[50vh] object-cover"
                         />
                     </div>
 
                     {/* RIGHT CONTENT */}
-                    <div className="relative text-black">
+                    <div className="relative text-black ">
 
                         {/* Subtitle */}
-                        <div className="flex items-center gap-4 mb-6">
-                            <span className="w-12 h-px bg-[#eea159]"></span>
+                        <div
+                            data-aos="fade-up"
+                            data-aos-delay="50"
+                            className="flex items-center gap-4 mb-6">
+                            <span className="w-12 h-px bg-[#eea159]" />
+
                             <span className="tracking-[0.3em] text-sm text-[#eea159]">
-                                ABOUT US
+                                Our Story
                             </span>
                         </div>
 
                         {/* Heading */}
-                        <h2 className="text-4xl lg:text-5xl font-semibold mb-8">
-                            Sel Offers
-                            Quiet Beauty
+                        <h2
+                            data-aos="fade-up"
+                            data-aos-delay="100"
+                            className="text-4xl lg:text-5xl font-semibold mb-8">
+                           Designed to Strengthen Your Workspace
                         </h2>
 
                         {/* Description */}
-                        <p className="text-black max-w-2xl leading-relaxed mb-8">
-                            At Sel, tranquility is not just a feeling — it is a way of life.
-                            Surrounded by untouched landscapes and soothing waters, Sel is
-                            designed for those who seek meaningful escapes, slow mornings,
-                            and evenings wrapped in calm elegance. Every space blends nature,
-                            comfort, and refined hospitality to create a truly peaceful stay.
+                        <p
+                            data-aos="fade-up"
+                            data-aos-delay="150"
+                            className="text-black leading-relaxed mb-5 md:text-lg">
+                            WorkForge is a fully managed coworking space designed for startups, digital teams, and growing businesses. With premium infrastructure, high-speed internet, meeting rooms, and business support services, WorkForge provides everything needed to operate and scale efficiently.
                         </p>
 
                         {/* Bullet Points */}
-                        <div className="flex md:flex-row flex-col gap-10">
-                            <div className="">
-                                <ul className="space-y-4 text-black mb-10 md:w-full w-full">
+                        <div className="flex md:flex-row items-center flex-col lg:gap-10 xl:gap-5 w-fit">
+
+                            <div
+                                data-aos="fade-up"
+                                data-aos-delay="100"
+                                className="w-full">
+                                <ul className="space-y-4 text-black mb-10 md:text-lg">
                                     <li className="flex gap-3">
                                         <span>✦</span>
-                                        <span>Private villas and serene rooms designed for absolute comfort.</span>
+                                        <span>
+                                            GST Registration Assistance
+                                        </span>
+                                    </li>
+
+                                    <li className="flex gap-3">
+                                        <span>✦</span>
+                                        <span>
+                                            PAN Application Assistance
+                                        </span>
+                                    </li>
+
+                                    <li className="flex gap-3">
+                                        <span>✦</span>
+                                        <span>
+                                            Business Address Solution
+                                        </span>
+                                    </li>
+
+                                    <li className="flex gap-3">
+                                        <span>✦</span>
+                                        <span>
+                                            Virtual Office Services
+                                        </span>
                                     </li>
                                     <li className="flex gap-3">
                                         <span>✦</span>
-                                        <span>Calm pools, open skies, and nature-led experiences.</span>
+                                        <span>
+                                           MCA Registration Support
+                                        </span>
                                     </li>
                                     <li className="flex gap-3">
                                         <span>✦</span>
-                                        <span>Thoughtfully curated hospitality with personalized care.</span>
-                                    </li>
-                                    <li className="flex gap-3">
-                                        <span>✦</span>
-                                        <span>A peaceful retreat away from noise, rush, and routine.</span>
+                                        <span>
+                                            Documentation Assistance
+                                        </span>
                                     </li>
                                 </ul>
 
+                                {/* Button + Icons */}
+                                <div className="flex flex-col gap-10 items-start lg:w-[90%] w-full lg:h-[75%]">
 
-                                {/* Button */}
-                                {/* ICONS + CTA (COMPACT & CENTERED) */}
-                                <div className="mt-4 flex flex-col justify-between items-start gap-6 lg:w-[90%] w-full lg:h-[75%]">
                                     <a
-                                        href="/rooms"
-                                        className="inline-block px-7 py-4 sm:py-3 w-full text-center sm:w-auto rounded-full border border-[a3b7c2] tracking-widest text-xs hover:bg-[#1C1C1C] hover:text-white transition"
+                                        href="/properties"
+                                        className="inline-block px-7 py-4 sm:py-3 w-full text-center sm:w-auto rounded-full border border-[#a3b7c2] tracking-widest text-xs hover:bg-[#1C1C1C] hover:text-white transition"
                                     >
-                                        VIEW ROOMS
+                                        VIEW PROPERTIES
                                     </a>
-                                    <div className="flex gap-4 sm:gap-3 md:flex-wrap lg:flex-nowrap flex-wrap mt-auto">
-                                        {items.map((item, idx) => (
-                                            <div
-                                                key={idx}
-                                                className="flex flex-col items-center group cursor-pointer"
-                                            >
-                                                <div className="relative w-14 h-14 rounded-full flex items-center justify-center bg-white border border-[#a3b7c2] transition-all duration-300 group-hover:bg-[#1C1C1C]">
-                                                    <img
-                                                        src={item.iconColor}
-                                                        alt=""
-                                                        className="w-6 h-6 absolute transition-opacity duration-300 group-hover:opacity-0"
-                                                    />
-                                                    <img
-                                                        src={item.iconWhite}
-                                                        alt=""
-                                                        className="w-6 h-6 absolute opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                                                    />
-                                                </div>
-
-                                                <p className="mt-2 text-xs sm:text-[12px] text-black text-center max-w-[120px] leading-tight">
-                                                    {item.label}
-                                                </p>
-                                            </div>
-                                        ))}
-                                    </div>
                                 </div>
                             </div>
 
-
-
                             {/* RIGHT BOTTOM IMAGE */}
-                            <div className="lg:absolute relative right-0 lg:bottom-0 -md:bottom-1/2 bottom-15 lg:w-[360px] md:w-[360px] w-full translate-y-24 ">
-                                <div className="overflow-hidden rounded-xl h-[30vh] lg:h-full">
+                            <div data-aos="fade-left"
+                                data-aos-delay="50" className="w-full h-full">
+
+                                <div className="overflow-hidden rounded-xl h-[30vh] md:h-full">
                                     <img
-                                        src="https://cdn.prod.website-files.com/684c437bd1bedfba51264f48/685457ebec31ca9013fd05fe_pexels-habi-dompil-1539296-2964163.jpg"
+                                        src={aboutImage}
                                         alt="Resort second view"
                                         className="w-full object-cover h-[30vh] lg:h-full md:h-full"
                                     />
                                 </div>
+
                             </div>
+
                         </div>
                     </div>
                 </div>

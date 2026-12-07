@@ -1,118 +1,141 @@
-import React, { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import React, { useState } from 'react'
+import { Heart, Menu, UserRound, X } from 'lucide-react'
 
-const Navigation = ({ bg }) => {
-  const [isSticky, setIsSticky] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [scrollUp, setScrollUp] = useState(true);
-  const [lastScroll, setLastScroll] = useState(0);
-  const location = useLocation();
+function Navigation() {
+  const [isOpen, setIsOpen] = useState(false)
 
-  const isStayPage = location.pathname.startsWith("/stay");
-  const isContact = location.pathname.startsWith("/contact");
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScroll = window.scrollY;
-
-      // Sticky background logic
-      setIsSticky(currentScroll > 20);
-
-      // Scroll direction detection
-      if (currentScroll > lastScroll && currentScroll > 50) {
-        // Scrolling down
-        setScrollUp(false);
-      } else {
-        // Scrolling up
-        setScrollUp(true);
-      }
-
-      setLastScroll(currentScroll);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScroll]);
-
-  const dynamicBG = isSticky
-    ? "backdrop-blur-xl bg-black/20 border-b border-white/20 shadow-lg"
-    : bg === "dark"
-    ? "bg-black/50 backdrop-blur-md"
-    : bg === "light"
-    ? "bg-white/50 backdrop-blur-md text-black"
-    : bg === "transparent" && isStayPage
-    ? "bg-black/20 backdrop-blur-lg"
-    : bg === "transparent" && isContact
-    ? "bg-black/20 backdrop-blur-lg"
-    : "bg-transparent";
+  // Hardcoded Navigation Links
+  const navigationLinks = [
+    { label: 'Home' },
+    { label: 'Properties' },
+    { label: 'About Us' },
+    { label: 'Services' },
+    { label: 'Contact' },
+  ]
 
   return (
-    <nav
-      className={`fixed top-0 left-0 w-screen lg:w-full z-50 transition-transform duration-300 ${dynamicBG}`}
-      style={{
-        transform: scrollUp ? "translateY(0)" : "translateY(-100%)",
-      }}
-    >
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4 text-white font-medium">
-        {/* LEFT — Logo / Menu */}
-        <div className="flex items-center gap-8">
-          <img
-            src="/sel_logo_white.png"
-            alt="SEL Hospitality"
-            className="w-28 md:hidden"
-          />
+    <nav className="w-full bg-[#1d2520] md:fixed top-0 left-0 shadow-md z-50 text-white">
 
-          <div className="hidden md:flex items-center gap-6">
-            <Link to="/" className="hover:text-gray-300 transition">Home</Link>
-            <Link to="/about" className="hover:text-gray-300 transition">About</Link>
-            <Link to="/contact" className="hover:text-gray-300 transition">Contact</Link>
-            <Link to="/event" className="hover:text-gray-300 transition">Events</Link>
-          </div>
+      <div className="mx-auto px-6 md:px-8 py-4 flex items-center justify-between">
+
+        {/* Logo */}
+        <a
+          href="/"
+          className="text-2xl font-bold text-[#fff4ad] uppercase head-text"
+          onClick={() => setIsOpen(false)}
+        >
+          Real Estate
+        </a>
+
+        {/* Desktop Navigation */}
+        <div className="hidden lg:flex items-center gap-8 text-white font-medium text-lg xl:text-xl">
+          {navigationLinks.map((link) => (
+            <a
+              key={link.label}
+              href="/"
+              className="transition head-text hover:text-[#fff4ad]"
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
 
-        <div className="hidden md:flex mx-auto h-full justify-self-center w-36 items-center justify-center">
-          <img src="/sel_logo_white.png" alt="SEL Hospitality" className="w-full" />
-        </div>
+        {/* Desktop Actions */}
+        <div className="hidden lg:flex items-center gap-3">
 
-        <div className="flex items-center gap-3">
-          <Link to={"/stay/rooms/The Farm Retreat"} className="hidden md:block px-6 py-2 rounded-full border border-white/30 backdrop-blur-md bg-white/10 hover:bg-white/20 transition duration-200">
-            Book Now
-          </Link>
-          <Link to={"/auth"} className="hidden md:block px-6 py-2 rounded-full text-black/80 border border-white/30 backdrop-blur-md bg-[#eea159] hover:bg-[#eea1597e] hover:text-white/90 transition duration-200">
-            Log in
-          </Link>
-          
-
-          <button
-            onClick={() => setOpen(!open)}
-            className="md:hidden p-2 rounded-lg bg-white/10 border border-white/20 backdrop-blur-md"
+          <a
+            href="/"
+            aria-label="Wishlist"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-[#fff4ad] transition hover:bg-white/10"
           >
-            {open ? <X size={26} /> : <Menu size={26} />}
-          </button>
+            <Heart size={20} />
+          </a>
+
+          <a
+            href="/"
+            aria-label="Profile"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-[#fff4ad] transition hover:bg-white/10"
+          >
+            <UserRound size={20} />
+          </a>
+
+          <a
+            href="/"
+            className="bg-[#fff4ad] text-[#1d2520] px-5 py-1 rounded-lg transition font-medium text-lg hover:bg-white"
+          >
+            List Your Property
+          </a>
+
         </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          className="lg:hidden text-[#fff4ad]"
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
+        >
+          {isOpen ? <X size={28} /> : <Menu size={28} />}
+        </button>
+
       </div>
 
+      {/* Mobile Navigation */}
       <div
-        className={`md:hidden transition-all duration-300 overflow-hidden ${
-          open ? "max-h-60 opacity-100" : "max-h-0 opacity-0"
-        } bg-black/40 backdrop-blur-xl border-t border-white/10`}
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+        className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${isOpen
+            ? 'max-h-[500px] opacity-100'
+            : 'max-h-0 opacity-0'
+          }`}
       >
-        <div className="flex flex-col gap-4 px-6 py-4 text-white">
-          <Link onClick={() => setOpen(false)} to="/" className="hover:text-gray-300">Home</Link>
-          <Link onClick={() => setOpen(false)} to="/about" className="hover:text-gray-300">About</Link>
-          <Link onClick={() => setOpen(false)} to="/contact" className="hover:text-gray-300">Contact</Link>
-          <Link onClick={() => setOpen(false)} to="/event" className="hover:text-gray-300">Events</Link>
-          <Link to={"/stay/rooms/The Farm Retreat"} className="mt-3 px-6 py-2 rounded-full border border-white/30 backdrop-blur-md bg-white/10 hover:bg-white/20 transition">
-            Book Now
-          </Link>
-          <Link to={"/auth"} className="mt-3 px-6 py-2 rounded-full border border-white/30 backdrop-blur-md bg-white/10 hover:bg-white/20 transition">
-            Log in
-          </Link>
+        <div className="px-6 pb-6 pt-2 flex flex-col gap-5 text-lg font-light">
+
+          {navigationLinks.map((link) => (
+            <a
+              key={link.label}
+              href="/"
+              onClick={() => setIsOpen(false)}
+              tabIndex={isOpen ? 0 : -1}
+              className="transition hover:text-[#fff4ad]"
+            >
+              {link.label}
+            </a>
+          ))}
+
+          <a
+            href="/"
+            onClick={() => setIsOpen(false)}
+            tabIndex={isOpen ? 0 : -1}
+            className="transition hover:text-[#fff4ad]"
+          >
+            Wishlist
+          </a>
+
+          <a
+            href="/"
+            onClick={() => setIsOpen(false)}
+            tabIndex={isOpen ? 0 : -1}
+            className="transition hover:text-[#fff4ad]"
+          >
+            My Profile
+          </a>
+
+          <a
+            href="/"
+            onClick={() => setIsOpen(false)}
+            tabIndex={isOpen ? 0 : -1}
+            className="bg-[#fff4ad] text-[#1d2520] px-5 py-3 rounded-lg text-center transition font-medium"
+          >
+            List Your Property
+          </a>
+
         </div>
       </div>
-    </nav>
-  );
-};
 
-export default Navigation;
+    </nav>
+  )
+}
+
+export default Navigation

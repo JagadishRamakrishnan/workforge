@@ -1,6 +1,7 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
-const marquee = ["SUITS", "RESORT", "ROOMS", "HOTEL", "SUITS", "RESORT", "ROOMS", "HOTEL"];
+const marquee = ["RINGS", "NECKLACES", "EARRINGS", "JEWELLERY", "RINGS", "NECKLACES", "EARRINGS", "JEWELLERY"];
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -15,12 +16,12 @@ export default function Footer() {
                     {/* LOGO */}
                     <div>
                         <img
-                            src="/sel_logo_white.png"
+                            src="/sel-jewels-logo.svg"
                             className="w-1/3 mb-5"
-                            alt=""
+                            alt="SEL Jewels"
                         />
                         <p className="leading-[22px] text-white/70 mb-6">
-                            Be the first to know about exclusive SEL Resort experiences, seasonal stay offers, and curated wellness escapes. Sign up and unlock a world of relaxed luxury.
+                            Be the first to discover new SEL Jewellery collections, exclusive designs, and special offers. Sign up and find jewellery for every precious moment.
                         </p>
 
                         <div className="flex gap-3">
@@ -48,13 +49,23 @@ export default function Footer() {
                     {/* QUICK LINKS */}
                     <FooterCol
                         title="QUICK LINKS"
-                        items={["Home", "About Us", "Our Rooms", "Blogs"]}
+                        items={[
+                            { label: "Home", to: "/" },
+                            { label: "About Us", to: "/" },
+                            { label: "Our Collections", to: "/" },
+                            { label: "Gallery", to: "/" },
+                        ]}
                     />
 
                     {/* SERVICES */}
                     <FooterCol
                         title="OUR SERVICE"
-                        items={["Contact Us", "Gallery", "Hotel Amenities", "Licensing"]}
+                        items={[
+                            { label: "Contact Us", to: "/" },
+                            { label: "Book Appointment", to: "/" },
+                            { label: "Jewellery Care", to: "/" },
+                            { label: "Privacy", to: "/" },
+                        ]}
                     />
 
                     {/* CONTACT */}
@@ -66,7 +77,7 @@ export default function Footer() {
                         <ul className="space-y-5 text-white/70">
                             <li className="flex items-center gap-4">
                                 <CircleIcon src="https://cdn.prod.website-files.com/684c437bd1bedfba51264f48/686bea56f1be6274e6ac27e7_home-icon-silhouette.avif" />
-                                4517 Washington Ave. Coimbatore.
+                                12, Race Course Road, Coimbatore.
                             </li>
 
                             <li className="flex items-center gap-4">
@@ -76,7 +87,7 @@ export default function Footer() {
 
                             <li className="flex items-center gap-4">
                                 <CircleIcon src="https://cdn.prod.website-files.com/66af23c63e971add26b5b41a/66c37cfb83e4892ea00ff387_email%20(3).png" />
-                                support@sel.com
+                                support@seljewellery.com
                             </li>
                         </ul>
 
@@ -102,7 +113,7 @@ function FooterCol({ title, items }) {
                         key={i}
                         className="relative w-fit cursor-pointer after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-white hover:after:w-full after:transition-all"
                     >
-                        {item}
+                        <Link to={item.to}>{item.label}</Link>
                     </li>
                 ))}
             </ul>
@@ -121,4 +132,3 @@ function CircleIcon({ src, alt = "" }) {
         </span>
     );
 }
-

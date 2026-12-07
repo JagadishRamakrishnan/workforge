@@ -1,18 +1,18 @@
 const statsData = {
   heading: {
-    title: "Architectural Excellence",
-    subtitle: "Built On Creative Vision",
+    title: "WorkForge",
+    subtitle: "Quick Highlights",
     cta: "Discover More",
   },
   stats: [
     {
-      value: "85%",
-      description: "Delivering Eco-Friendly Projects",
+      value: "100+",
+      description: "workstations",
       delay: 300,
     },
     {
-      value: "45+",
-      description: "Industry Awards And Accolades",
+      value: "24/7",
+      description: "access",
       delay: 400,
     },
   ],
