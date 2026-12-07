@@ -117,24 +117,9 @@ function HeroBanner() {
                 Business Address Solution
               </span>
             </li>
-            <li className="">
-              <CheckCircle size={20} className="inline-block mr-2" />
-              <span className="text-base">
-                Virtual Office Services
-              </span>
-            </li>
-            <li className="">
-              <CheckCircle size={20} className="inline-block mr-2" />
-              <span className="text-base">
-                MCA Registration Support
-              </span>
-            </li>
-            <li className="">
-              <CheckCircle size={20} className="inline-block mr-2" />
-              <span className="text-base">
-                Documentation Assistance
-              </span>
-            </li>
+            
+            
+            
 
           </ul>
 
