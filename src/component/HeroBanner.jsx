@@ -8,14 +8,14 @@ const slides = [
   {
     id: 1,
     title: "WorkForge",
-    description: "WorkForge is a fully managed coworking space designed for startups, digital teams, and growing businesses. With premium infrastructure, high-speed internet, meeting rooms, and business support services, WorkForge provides everything needed to operate and scale efficiently.",
+    description: "WorkForge is a fully managed coworking space designed for startups, digital teams, and growing businesses.",
     imageUrl: heroImage1,
     searchTitle: "Explore Properties",
   },
   {
     id: 2,
     title: "WorkForge",
-      description: "To become India's most trusted partner for transforming commercial buildings into thriving, fully managed coworking ecosystems—where property owners enjoy stable, risk-free returns and businesses find inspiring spaces to grow.",
+      description: "To become India's most trusted partner for transforming commercial buildings into thriving.",
       imageUrl: heroImage2,
     searchTitle: "Discover Luxury",
   },
