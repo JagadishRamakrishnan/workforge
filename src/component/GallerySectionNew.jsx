@@ -88,7 +88,7 @@ const GallerySectionNew = () => {
             Experience
           </h2>
           <h3 className="text-white text-4xl md:text-6xl">
-            Our Jewellery Gallery
+            Our Work Froge Gallery
           </h3>
         </div>
 
