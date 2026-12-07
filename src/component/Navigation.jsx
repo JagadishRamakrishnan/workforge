@@ -24,7 +24,7 @@ function Navigation() {
           className="text-2xl font-bold text-[#fff4ad] uppercase head-text"
           onClick={() => setIsOpen(false)}
         >
-          Real Estate
+          Work Forge
         </a>
 
         {/* Desktop Navigation */}
