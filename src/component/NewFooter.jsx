@@ -15,13 +15,15 @@ export default function Footer() {
 
                     {/* LOGO */}
                     <div>
-                        <img
-                            src="/sel-jewels-logo.svg"
-                            className="w-1/3 mb-5"
-                            alt="SEL Jewels"
-                        />
+                        <a
+          href="/"
+          className="text-2xl font-bold text-[#fff4ad] uppercase head-text"
+          onClick={() => setIsOpen(false)}
+        >
+          Work Forge
+        </a>
                         <p className="leading-[22px] text-white/70 mb-6">
-                            Be the first to discover new SEL Jewellery collections, exclusive designs, and special offers. Sign up and find jewellery for every precious moment.
+                            Be the first to discover work forge.
                         </p>
 
                         <div className="flex gap-3">
@@ -63,7 +65,7 @@ export default function Footer() {
                         items={[
                             { label: "Contact Us", to: "/" },
                             { label: "Book Appointment", to: "/" },
-                            { label: "Jewellery Care", to: "/" },
+                            { label: "work forge Care", to: "/" },
                             { label: "Privacy", to: "/" },
                         ]}
                     />
@@ -87,7 +89,7 @@ export default function Footer() {
 
                             <li className="flex items-center gap-4">
                                 <CircleIcon src="https://cdn.prod.website-files.com/66af23c63e971add26b5b41a/66c37cfb83e4892ea00ff387_email%20(3).png" />
-                                support@seljewellery.com
+                                support@workforge.com
                             </li>
                         </ul>
 
